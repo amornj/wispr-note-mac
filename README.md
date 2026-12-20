@@ -54,6 +54,8 @@ Closing the main window keeps the app running in the menu bar. Quit from that me
 
 Automatic paste sends Command-V to the original foreground application. Before sending it, the app checks that the same application, focused accessibility element, exposed selection, and exposed text value are still current. Switching applications while recording or processing disables automatic paste for that dictation. Your result is copied for manual paste and remains in the app's editor until replaced or the app quits.
 
+When dictating directly in wisper-note, the app updates its editor directly and does not send Command-V to itself. This prevents intermittent duplication when Accessibility still exposes the editor's previous value during a SwiftUI update. Repeated words in your speech are preserved.
+
 The result replaces the clipboard contents and stays there. macOS does not provide a universal acknowledgement that another app accepted a paste; editors that block paste or expose incomplete accessibility information may require Command-V manually. Password fields and Secure Input are excluded. Terminal shortcuts, unusual editors, remote desktop sessions, and games may need manual paste.
 
 **History is saved only when you click Save on the Dictate page.** Dictating into another app, recording in wisper-note, translation failures, and cancelled processing never add entries automatically. The editor's Save button preserves a completed dictation's original transcript and translation together; edited text is saved as a new plain-text note. Unsaved text is held in memory and is not restored after quitting.

@@ -67,4 +67,58 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Note.textForCopy([third, first]), "First note\nSecond line\n\nThird note")
         XCTAssertEqual(Note.textForCopy([]), "")
     }
+    func testOwnEditorShortcutDoesNotPasteAgainWhenAccessibilityValueIsStale() {
+        let destination = DictationDestination(global: true, frontmostProcessID: 100, appProcessID: 100)
+        var editor = "Old draft"
+        var pasted = 0
+        var clipboard = ""
+        let spoken = "สวัสดี สวัสดี hello hello"
+        let outcome = DictationDelivery.deliver(spoken, to: destination,
+            updateEditor: { editor = $0 },
+            // Reproduce an editor accepting Command-V despite exposing its old AX value.
+            pasteExternally: { pasted += 1; editor += $0; return true },
+            copy: { clipboard = $0 })
+        XCTAssertEqual(editor, spoken)
+        XCTAssertEqual(pasted, 0)
+        XCTAssertEqual(clipboard, spoken)
+        XCTAssertEqual(outcome, .editor)
+    }
+    func testOnScreenRecordingUpdatesOnlyEditorEvenIfAnotherAppWasFrontmost() {
+        let destination = DictationDestination(global: false, frontmostProcessID: 200, appProcessID: 100)
+        var editorWrites = 0
+        var pasteCalls = 0
+        let outcome = DictationDelivery.deliver("New note", to: destination,
+            updateEditor: { _ in editorWrites += 1 },
+            pasteExternally: { _ in pasteCalls += 1; return true },
+            copy: { _ in })
+        XCTAssertEqual(editorWrites, 1)
+        XCTAssertEqual(pasteCalls, 0)
+        XCTAssertEqual(outcome, .editor)
+    }
+    func testExternalTextBoxReceivesExactlyOnePaste() {
+        let destination = DictationDestination(global: true, frontmostProcessID: 200, appProcessID: 100)
+        var externalText = "Before: "
+        var editor = ""
+        var pasteCalls = 0
+        let outcome = DictationDelivery.deliver("hello hello", to: destination,
+            updateEditor: { editor = $0 },
+            pasteExternally: { pasteCalls += 1; externalText += $0; return true },
+            copy: { _ in XCTFail("A successful native paste already copies its result.") })
+        XCTAssertEqual(externalText, "Before: hello hello")
+        XCTAssertEqual(editor, "hello hello")
+        XCTAssertEqual(pasteCalls, 1)
+        XCTAssertEqual(outcome, .pasted)
+    }
+    func testUnavailableExternalTargetCopiesWithoutDuplicatingTheEditor() {
+        let destination = DictationDestination(global: true, frontmostProcessID: nil, appProcessID: 100)
+        var editor = "Old draft"
+        var copyCalls = 0
+        let outcome = DictationDelivery.deliver("New note", to: destination,
+            updateEditor: { editor = $0 },
+            pasteExternally: { _ in false },
+            copy: { text in copyCalls += 1; XCTAssertEqual(text, "New note") })
+        XCTAssertEqual(editor, "New note")
+        XCTAssertEqual(copyCalls, 1)
+        XCTAssertEqual(outcome, .copied)
+    }
 }

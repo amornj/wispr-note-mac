@@ -18,6 +18,7 @@ enum TextInsertion {
     static func capture() -> Target? {
         guard AXIsProcessTrusted(), !IsSecureEventInputEnabled(),
               let app = NSWorkspace.shared.frontmostApplication,
+              app.processIdentifier != ProcessInfo.processInfo.processIdentifier,
               let focused = attribute(AXUIElementCreateApplication(app.processIdentifier), kAXFocusedUIElementAttribute),
               CFGetTypeID(focused) == AXUIElementGetTypeID() else { return nil }
         let element = focused as! AXUIElement
@@ -41,7 +42,8 @@ enum TextInsertion {
         return true
     }
     static func paste(_ text: String, into target: Target?) -> Bool {
-        guard let target, isCurrent(target) else { return false }
+        guard let target, target.pid != ProcessInfo.processInfo.processIdentifier,
+              isCurrent(target) else { return false }
         let source = CGEventSource(stateID: .privateState)
         guard let down = CGEvent(keyboardEventSource: source, virtualKey: 9, keyDown: true),
               let up = CGEvent(keyboardEventSource: source, virtualKey: 9, keyDown: false) else { return false }

@@ -26,6 +26,7 @@ final class AppModel: ObservableObject {
     private var repository: NoteRepository?
     private var draft: Note?
     private var target: TextInsertion.Target?
+    private var destination: DictationDestination = .editor
     private var requestedMode: OutputMode = .original
     private var processing: Task<Void, Never>?
     private var permissionTimer: Timer?
@@ -120,7 +121,10 @@ final class AppModel: ObservableObject {
         guard !busy else { return }
         guard modelsAvailable else { message = "Offline models are missing. Run scripts/bootstrap.sh and rebuild."; return }
         guard microphoneAllowed else { message = "Allow the microphone in wisper-note Settings first."; return }
-        target = global ? TextInsertion.capture() : nil
+        destination = DictationDestination(global: global,
+                                           frontmostProcessID: NSWorkspace.shared.frontmostApplication?.processIdentifier,
+                                           appProcessID: ProcessInfo.processInfo.processIdentifier)
+        target = destination == .externalApplication ? TextInsertion.capture() : nil
         targetWasChanged = false
         requestedMode = mode
         duration = 0; level = 0
@@ -138,6 +142,7 @@ final class AppModel: ObservableObject {
             phase = .idle; level = 0; target = nil; message = "No speech captured. Hold Right Control while you speak."; return
         }
         let capturedTarget = target
+        let capturedDestination = destination
         let outputMode = requestedMode
         let seconds = duration
         phase = .transcribing
@@ -154,11 +159,16 @@ final class AppModel: ObservableObject {
                 }
                 try Task.checkCancellation()
                 guard let completed = note else { return }
-                text = completed.text
                 draft = completed
-                let pasted = !targetWasChanged && TextInsertion.paste(completed.text, into: capturedTarget)
-                if !pasted { TextInsertion.copy(completed.text) }
-                message = pasted ? "Sent paste to the focused app." : "Copied. Focus changed or automatic paste was unavailable; paste with ⌘V."
+                let outcome = DictationDelivery.deliver(completed.text, to: capturedDestination,
+                    updateEditor: { text = $0 },
+                    pasteExternally: { !targetWasChanged && TextInsertion.paste($0, into: capturedTarget) },
+                    copy: { TextInsertion.copy($0) })
+                switch outcome {
+                case .editor: message = "Ready in the editor. Click Save to keep it in History."
+                case .pasted: message = "Sent paste to the focused app."
+                case .copied: message = "Copied. Focus changed or automatic paste was unavailable; paste with ⌘V."
+                }
             } catch {
                 let cancelled = Task.isCancelled
                 if let note {
