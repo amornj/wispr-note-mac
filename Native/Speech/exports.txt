@@ -1,0 +1,5 @@
+_wn_speech_open
+_wn_speech_decode
+_wn_speech_close
+_wn_speech_cancel
+_wn_speech_error

@@ -1,0 +1,5 @@
+_wn_translation_open
+_wn_translation_run
+_wn_translation_close
+_wn_translation_cancel
+_wn_translation_error

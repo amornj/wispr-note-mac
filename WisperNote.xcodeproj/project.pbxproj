@@ -1,0 +1,364 @@
+// !$*UTF8*$!
+{
+	"archiveVersion" = "1";
+	"classes" = {
+	};
+	"objectVersion" = "56";
+	"objects" = {
+		"81FA652DBA2246BF54E2F13C" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Core/AudioChunker.swift";
+			"sourceTree" = "<group>";
+		};
+		"794CDC2D1145E96C6B308B68" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Core/Models.swift";
+			"sourceTree" = "<group>";
+		};
+		"F8F4F6170EA16E1C537DC1C7" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Core/NoteRepository.swift";
+			"sourceTree" = "<group>";
+		};
+		"00264E38E4080414088AFE61" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "WisperNote/Services/AppModel.swift";
+			"sourceTree" = "<group>";
+		};
+		"688D8EDCA9D5150525B88E22" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "WisperNote/Services/AudioCapture.swift";
+			"sourceTree" = "<group>";
+		};
+		"8ACDB205600FF8DFCEF6579D" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "WisperNote/Services/OfflinePipeline.swift";
+			"sourceTree" = "<group>";
+		};
+		"6FF4ED2BA618655258179696" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "WisperNote/Services/RightControlMonitor.swift";
+			"sourceTree" = "<group>";
+		};
+		"7F92BFC352BFB3B529101D5C" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "WisperNote/Services/TextInsertion.swift";
+			"sourceTree" = "<group>";
+		};
+		"73F40AEF76B87B6C78D4498D" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "WisperNote/Views/RecordingHUD.swift";
+			"sourceTree" = "<group>";
+		};
+		"E1BF893E10953391B11008A9" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "WisperNote/Views/SettingsView.swift";
+			"sourceTree" = "<group>";
+		};
+		"8178E619D174606E44CC1339" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "WisperNote/Views/WorkspaceView.swift";
+			"sourceTree" = "<group>";
+		};
+		"30B88BD377351B50593910C7" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "WisperNote/WisperNoteApp.swift";
+			"sourceTree" = "<group>";
+		};
+		"70D166A1EA19A4DF03414FBD" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.xcconfig";
+			"path" = "Config/Shared.xcconfig";
+			"sourceTree" = "<group>";
+		};
+		"5778743DBB99ADBD9A83590B" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "folder";
+			"path" = "WisperNote/Resources/Models";
+			"sourceTree" = "<group>";
+		};
+		"B35E2A98503D4BA03F3DCEF7" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "folder";
+			"path" = "WisperNote/Resources/Licenses";
+			"sourceTree" = "<group>";
+		};
+		"CA28FD7C82D41DDE8B117DA3" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.xml";
+			"path" = "WisperNote/Resources/PrivacyInfo.xcprivacy";
+			"sourceTree" = "<group>";
+		};
+		"B4823C98E53A373A7C82B276" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "wrapper.framework";
+			"path" = "Libraries/WNSpeech.framework";
+			"sourceTree" = "<group>";
+		};
+		"4DB2ED6C44A4EDAC39E776E3" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "wrapper.framework";
+			"path" = "Libraries/WNTranslation.framework";
+			"sourceTree" = "<group>";
+		};
+		"38A007151ABE87CC01A5B6E9" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.application";
+			"path" = "wisper-note.app";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"FBDC4F23F93125BBEEAE800C" = {
+			"isa" = "PBXGroup";
+			"children" = ("38A007151ABE87CC01A5B6E9");
+			"name" = "Products";
+			"sourceTree" = "<group>";
+		};
+		"B28B7AF69320201D1CF206EB" = {
+			"isa" = "PBXGroup";
+			"children" = ("81FA652DBA2246BF54E2F13C", "794CDC2D1145E96C6B308B68", "F8F4F6170EA16E1C537DC1C7", "00264E38E4080414088AFE61", "688D8EDCA9D5150525B88E22", "8ACDB205600FF8DFCEF6579D", "6FF4ED2BA618655258179696", "7F92BFC352BFB3B529101D5C", "73F40AEF76B87B6C78D4498D", "E1BF893E10953391B11008A9", "8178E619D174606E44CC1339", "30B88BD377351B50593910C7", "70D166A1EA19A4DF03414FBD", "5778743DBB99ADBD9A83590B", "B35E2A98503D4BA03F3DCEF7", "CA28FD7C82D41DDE8B117DA3", "B4823C98E53A373A7C82B276", "4DB2ED6C44A4EDAC39E776E3", "FBDC4F23F93125BBEEAE800C");
+			"sourceTree" = "<group>";
+		};
+		"0EE67ECA881672195AA40A8B" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "81FA652DBA2246BF54E2F13C";
+		};
+		"650FB3D6C7ED45244CBA0357" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "794CDC2D1145E96C6B308B68";
+		};
+		"4FCFD6544441582FF42193C8" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F8F4F6170EA16E1C537DC1C7";
+		};
+		"C42F84C172EA13C9AC7A1BBD" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "00264E38E4080414088AFE61";
+		};
+		"CAE40155EE07C6EAC07CED02" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "688D8EDCA9D5150525B88E22";
+		};
+		"87774A5F58E7392742444906" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "8ACDB205600FF8DFCEF6579D";
+		};
+		"D92C9C95354D252A855FAF69" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "6FF4ED2BA618655258179696";
+		};
+		"99A69F7DB3EACCC20DFC8F2D" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "7F92BFC352BFB3B529101D5C";
+		};
+		"D4CAFD070579F245BF40D9D6" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "73F40AEF76B87B6C78D4498D";
+		};
+		"44319FBDE46A6DB2AE16F0E2" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "E1BF893E10953391B11008A9";
+		};
+		"3CE204234AC2EEB62FC2B9EC" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "8178E619D174606E44CC1339";
+		};
+		"0F54ACC3188B2F51CDAB3B8E" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "30B88BD377351B50593910C7";
+		};
+		"BCE16DD0260827ECF338C787" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = ("0EE67ECA881672195AA40A8B", "650FB3D6C7ED45244CBA0357", "4FCFD6544441582FF42193C8", "C42F84C172EA13C9AC7A1BBD", "CAE40155EE07C6EAC07CED02", "87774A5F58E7392742444906", "D92C9C95354D252A855FAF69", "99A69F7DB3EACCC20DFC8F2D", "D4CAFD070579F245BF40D9D6", "44319FBDE46A6DB2AE16F0E2", "3CE204234AC2EEB62FC2B9EC", "0F54ACC3188B2F51CDAB3B8E");
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"971C485B588CED36E1CC952D" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "5778743DBB99ADBD9A83590B";
+		};
+		"2C07691722EF0BC9AC63E32B" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "B35E2A98503D4BA03F3DCEF7";
+		};
+		"D6E6BC154764D8E9320B2228" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "CA28FD7C82D41DDE8B117DA3";
+		};
+		"0189424A5A60FED329FA868E" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = ("971C485B588CED36E1CC952D", "2C07691722EF0BC9AC63E32B", "D6E6BC154764D8E9320B2228");
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"8E185B512BEF6DB5693221C8" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "B4823C98E53A373A7C82B276";
+		};
+		"FB55D7502032D17C060E0024" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "4DB2ED6C44A4EDAC39E776E3";
+		};
+		"379E75C850E1334EF7BECE52" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = ("8E185B512BEF6DB5693221C8", "FB55D7502032D17C060E0024");
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"331871F43E28770D6F66FBCF" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "B4823C98E53A373A7C82B276";
+			"settings" = {
+				"ATTRIBUTES" = ("CodeSignOnCopy", "RemoveHeadersOnCopy");
+			};
+		};
+		"33975EF912A1DAA7B1F2ED9F" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "4DB2ED6C44A4EDAC39E776E3";
+			"settings" = {
+				"ATTRIBUTES" = ("CodeSignOnCopy", "RemoveHeadersOnCopy");
+			};
+		};
+		"BFE337AB8C84F54526546F00" = {
+			"isa" = "PBXCopyFilesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = ("331871F43E28770D6F66FBCF", "33975EF912A1DAA7B1F2ED9F");
+			"runOnlyForDeploymentPostprocessing" = "0";
+			"dstPath" = "";
+			"dstSubfolderSpec" = "10";
+			"name" = "Embed Frameworks";
+		};
+		"86A4261D849A6E99B3C3A38F" = {
+			"isa" = "PBXShellScriptBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = ();
+			"runOnlyForDeploymentPostprocessing" = "0";
+			"name" = "Verify offline model identities";
+			"shellPath" = "/bin/bash";
+			"shellScript" = "set -euo pipefail\ncd \"$PROJECT_DIR\"\npython3 scripts/models.py verify\n";
+			"alwaysOutOfDate" = "1";
+			"inputPaths" = ();
+			"outputPaths" = ();
+		};
+		"89E1FD6268CC0F221A2BE178" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"baseConfigurationReference" = "70D166A1EA19A4DF03414FBD";
+			"buildSettings" = {
+				"SDKROOT" = "macosx";
+				"SUPPORTED_PLATFORMS" = "macosx";
+				"CLANG_CXX_LANGUAGE_STANDARD" = "c++17";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG";
+				"ENABLE_HARDENED_RUNTIME" = "NO";
+			};
+		};
+		"E6DE6C99132752C914FEF632" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"baseConfigurationReference" = "70D166A1EA19A4DF03414FBD";
+			"buildSettings" = {
+				"SDKROOT" = "macosx";
+				"SUPPORTED_PLATFORMS" = "macosx";
+				"CLANG_CXX_LANGUAGE_STANDARD" = "c++17";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "";
+				"ENABLE_HARDENED_RUNTIME" = "YES";
+			};
+		};
+		"862894B703A6DEDF96A9DD6C" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ("89E1FD6268CC0F221A2BE178", "E6DE6C99132752C914FEF632");
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Release";
+		};
+		"E9B2E96ABC5F6856F2BE79CF" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"baseConfigurationReference" = "70D166A1EA19A4DF03414FBD";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "wisper-note";
+				"PRODUCT_MODULE_NAME" = "WisperNote";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.amornj.wisper-note";
+				"INFOPLIST_FILE" = "WisperNote/Info.plist";
+				"CODE_SIGN_ENTITLEMENTS" = "WisperNote/WisperNote.entitlements";
+				"SWIFT_OBJC_BRIDGING_HEADER" = "WisperNote/BridgingHeader.h";
+				"HEADER_SEARCH_PATHS" = ("$(inherited)", "$(PROJECT_DIR)/Native/Speech", "$(PROJECT_DIR)/Native/Translation");
+				"FRAMEWORK_SEARCH_PATHS" = ("$(inherited)", "$(PROJECT_DIR)/Libraries");
+				"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/../Frameworks");
+				"ENABLE_PREVIEWS" = "YES";
+				"COMBINE_HIDPI_IMAGES" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG";
+				"ENABLE_HARDENED_RUNTIME" = "NO";
+			};
+		};
+		"5A8C91857F674E16E2724F47" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"baseConfigurationReference" = "70D166A1EA19A4DF03414FBD";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "wisper-note";
+				"PRODUCT_MODULE_NAME" = "WisperNote";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.amornj.wisper-note";
+				"INFOPLIST_FILE" = "WisperNote/Info.plist";
+				"CODE_SIGN_ENTITLEMENTS" = "WisperNote/WisperNote.entitlements";
+				"SWIFT_OBJC_BRIDGING_HEADER" = "WisperNote/BridgingHeader.h";
+				"HEADER_SEARCH_PATHS" = ("$(inherited)", "$(PROJECT_DIR)/Native/Speech", "$(PROJECT_DIR)/Native/Translation");
+				"FRAMEWORK_SEARCH_PATHS" = ("$(inherited)", "$(PROJECT_DIR)/Libraries");
+				"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/../Frameworks");
+				"ENABLE_PREVIEWS" = "YES";
+				"COMBINE_HIDPI_IMAGES" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "";
+				"ENABLE_HARDENED_RUNTIME" = "YES";
+			};
+		};
+		"F37922C48DA5978D02C9E50E" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ("E9B2E96ABC5F6856F2BE79CF", "5A8C91857F674E16E2724F47");
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Release";
+		};
+		"F75109BEB4DD8800DA6B45F8" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "F37922C48DA5978D02C9E50E";
+			"buildPhases" = ("86A4261D849A6E99B3C3A38F", "BCE16DD0260827ECF338C787", "379E75C850E1334EF7BECE52", "0189424A5A60FED329FA868E", "BFE337AB8C84F54526546F00");
+			"buildRules" = ();
+			"dependencies" = ();
+			"name" = "WisperNote";
+			"productName" = "wisper-note";
+			"productReference" = "38A007151ABE87CC01A5B6E9";
+			"productType" = "com.apple.product-type.application";
+		};
+		"98F54143AB4E86B28C3AFEE0" = {
+			"isa" = "PBXProject";
+			"attributes" = {
+				"LastUpgradeCheck" = "1600";
+			};
+			"buildConfigurationList" = "862894B703A6DEDF96A9DD6C";
+			"compatibilityVersion" = "Xcode 14.0";
+			"developmentRegion" = "en";
+			"knownRegions" = ("en", "th", "Base");
+			"mainGroup" = "B28B7AF69320201D1CF206EB";
+			"productRefGroup" = "FBDC4F23F93125BBEEAE800C";
+			"projectDirPath" = "";
+			"projectRoot" = "";
+			"targets" = ("F75109BEB4DD8800DA6B45F8");
+		};
+	};
+	"rootObject" = "98F54143AB4E86B28C3AFEE0";
+}

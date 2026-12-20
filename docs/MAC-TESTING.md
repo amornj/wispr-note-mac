@@ -1,0 +1,20 @@
+# Mac validation checklist
+
+Use an M series Mac running macOS 14 or later. These manual checks supplement automated core and real-model tests.
+
+- Launch the built app; allow Microphone and Accessibility from its Settings. Confirm a denied permission gives a useful setup message and never starts recording. Re-enable it and verify the shortcut recovers; relaunch if macOS requires it.
+- In TextEdit or Notes, place the caret mid-sentence. Hold Right Control, dictate Thai, and release. Confirm insertion at the caret, one result only, and no activation of wisper-note. Repeat with English and mixed Thai/English. Verify that History and its file remain unchanged until you explicitly click Save in wisper-note.
+- Hold Left Control. Confirm no dictation. Hold both Control keys, release Right Control first, and confirm recording stops even with Left Control still down. Test duplicate modifier transitions and rapid taps.
+- In Original, English, and Thai output modes, verify the selected language and numbers/names. Changing the mode is disabled while processing. Test a translation failure: keep the original transcript in the editor, leave History unchanged, and insert nothing untranslated.
+- Switch applications during processing. Confirm no automatic paste into the new app; the result remains in the editor and on the clipboard without being saved to History. Move the caret or change the text in the original field during processing and verify manual paste is offered when those changes are exposed through Accessibility.
+- Try Safari text areas, Mail, Notes, Slack, and your preferred editor. Record any editor that ignores posted Command-V. Confirm password fields and Secure Input receive no automatic paste.
+- Press Escape while holding Right Control. Confirm audio and the HUD stop, no result is pasted, and the next hold works. Cancel while processing and confirm a new dictation cannot begin until inference finishes cancelling.
+- Record silence and a very brief tap; confirm no invented text. Record more than 28 seconds and confirm chunk boundaries do not omit words. Reach five minutes and confirm the recording ends at the cap.
+- Unplug or change the microphone, sleep the Mac, or lock the session while recording. Confirm capture cancels and no delayed paste occurs after return. Change the default input between separate dictations.
+- Close the main window; verify the menu bar shortcut still works and Open wisper-note reopens the window. Quit and verify Right Control is released. Test opening at login after installing the app at a stable path.
+- Record in the app and verify History stays unchanged. Click the visible Save button; verify exactly one note is added and persists after relaunch. Save a translation and verify both the original transcript and translation are retained. Edit the result and Save; verify the edited text is stored as a new note. Quit without saving a draft and verify it was not added to History.
+- With disposable test notes, test individual checkboxes, Select all / Deselect all, selection count, Copy, and Delete. Verify Copy orders notes oldest first and uses translated text when available. With a search active, Select all must select only matches; changing the search must clear the selection. Copy and Delete are disabled with nothing selected. Batch Delete must remove only selected notes and persist after relaunch. Simulate a corrupt history file in an isolated test profile; confirm it is never overwritten silently.
+- Turn off networking after bootstrap. Verify Thai/English recognition and translation still work. Inspect the app bundle for both models, embedded Metal-enabled frameworks, and licenses.
+- Measure latency, peak memory, CPU/GPU use, and power consumption on an 8 GB M1 and a newer chip. Fixture accuracy does not establish accuracy on a user's microphone or voice.
+
+Cross-app automation requires user-granted macOS privacy permissions. A successful build and fixture inference do not establish that these manual checks passed.

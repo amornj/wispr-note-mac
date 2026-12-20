@@ -1,0 +1,3 @@
+// Select your Apple team when opening Xcode before running scripts/build.sh.
+DEVELOPMENT_TEAM = YOUR_APPLE_TEAM_ID
+// scripts/build.sh pins the chosen real identity in ignored Local.signing.* files.
