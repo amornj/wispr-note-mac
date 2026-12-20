@@ -18,7 +18,10 @@ struct WisperNoteApp: App {
         MenuBarExtra {
             MenuContent(model: model)
         } label: {
-            Image(systemName: model.phase == .recording ? "mic.fill" : "waveform")
+            Group {
+                if model.phase == .recording { Image(systemName: "mic.fill") }
+                else { Image("MenuBarIcon").renderingMode(.template) }
+            }
                 .accessibilityLabel("wisper-note: \(model.status)")
         }
         Settings { SettingsView(model: model).frame(width: 520).padding(28) }

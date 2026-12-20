@@ -2,6 +2,8 @@
 
 Native macOS dictation for **Apple Silicon (M series), macOS 14 or later**. A port of [Wispr Note for iOS](https://github.com/amornj/wispr-note). SwiftUI, AppKit, AVAudioEngine, and local Metal-accelerated inference.
 
+The Dock and menu bar use matching waveform artwork. The app bundles a full macOS icon set for Dock, Finder, and Applications, plus a menu bar template image for light and dark appearances. Regenerate both from the same drawing with `swift -module-cache-path .build/icon-module-cache scripts/generate_icons.swift`.
+
 **Hold Right Control → speak → release → text is pasted into the focused text box.**
 
 OpenThai 2.1 ASR Offline recognizes Thai, English, and mixed speech. Choose **Original** to keep the spoken language, **English** for English output, or **Thai** for Thai output. ChindaMT 0.8B handles translation locally when needed. The mode is captured when recording begins. No server, account, API key, or runtime model download.

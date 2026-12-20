@@ -22,6 +22,7 @@ def generate():
         files[relative] = add(relative, "PBXFileReference", lastKnownFileType="sourcecode.swift", path=relative, sourceTree="<group>")
     for path, kind in [("Config/Shared.xcconfig", "text.xcconfig"), ("WisperNote/Resources/Models", "folder"),
                        ("WisperNote/Resources/Licenses", "folder"), ("WisperNote/Resources/PrivacyInfo.xcprivacy", "text.xml"),
+                       ("WisperNote/Resources/Assets.xcassets", "folder.assetcatalog"),
                        ("Libraries/WNSpeech.framework", "wrapper.framework"), ("Libraries/WNTranslation.framework", "wrapper.framework")]:
         files[path] = add(path, "PBXFileReference", lastKnownFileType=kind, path=path, sourceTree="<group>")
     product = add("product", "PBXFileReference", explicitFileType="wrapper.application", path="wisper-note.app", sourceTree="BUILT_PRODUCTS_DIR")
@@ -51,6 +52,7 @@ def generate():
         "HEADER_SEARCH_PATHS": ["$(inherited)", "$(PROJECT_DIR)/Native/Speech", "$(PROJECT_DIR)/Native/Translation"],
         "FRAMEWORK_SEARCH_PATHS": ["$(inherited)", "$(PROJECT_DIR)/Libraries"],
         "LD_RUNPATH_SEARCH_PATHS": ["$(inherited)", "@executable_path/../Frameworks"],
+        "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
         "ENABLE_PREVIEWS": "YES", "COMBINE_HIDPI_IMAGES": "YES"})
     target = add("app-target", "PBXNativeTarget", buildConfigurationList=app_configs, buildPhases=[verify, sources, links, resources, embeds], buildRules=[], dependencies=[], name="WisperNote", productName="wisper-note", productReference=product, productType="com.apple.product-type.application")
     project = add("project", "PBXProject", attributes={"LastUpgradeCheck": "1600"}, buildConfigurationList=project_configs, compatibilityVersion="Xcode 14.0", developmentRegion="en", knownRegions=["en", "th", "Base"], mainGroup=main, productRefGroup=products, projectDirPath="", projectRoot="", targets=[target])
