@@ -61,10 +61,10 @@ struct WorkspaceView: View {
                 Text("Speak naturally in Thai, English, or both.").foregroundStyle(.secondary)
             }
             HStack(spacing: 18) {
-                Text("⌃").font(.system(size: 33, weight: .medium, design: .rounded))
+                Text(model.dictationKey.symbol).font(.system(size: 33, weight: .medium, design: .rounded))
                     .frame(width: 66, height: 62).background(.purple.opacity(0.12), in: RoundedRectangle(cornerRadius: 13))
                 VStack(alignment: .leading, spacing: 5) {
-                    Text("Hold Right Control to talk").font(.headline)
+                    Text("Hold \(model.dictationKey.name) to talk").font(.headline)
                     Text("Release to insert into your focused text box.").font(.callout).foregroundStyle(.secondary)
                 }
                 Spacer(minLength: 0)

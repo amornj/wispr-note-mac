@@ -42,20 +42,74 @@ enum WisperError: LocalizedError {
     var errorDescription: String? { if case .message(let text) = self { return text }; return nil }
 }
 
-/// Right Control has its own device flag. The aggregate Control flag also includes Left Control.
+enum DictationKey: String, CaseIterable, Identifiable, Hashable {
+    case rightControl, leftControl, rightOption, leftOption, rightCommand, leftCommand
+    var id: String { rawValue }
+    var name: String {
+        switch self {
+        case .rightControl: return "Right Control"
+        case .leftControl: return "Left Control"
+        case .rightOption: return "Right Option"
+        case .leftOption: return "Left Option"
+        case .rightCommand: return "Right Command"
+        case .leftCommand: return "Left Command"
+        }
+    }
+    var symbol: String {
+        switch self {
+        case .rightControl, .leftControl: return "⌃"
+        case .rightOption, .leftOption: return "⌥"
+        case .rightCommand, .leftCommand: return "⌘"
+        }
+    }
+    var label: String { "\(name) \(symbol)" }
+    var keyCode: Int64 {
+        switch self {
+        case .rightControl: return 62
+        case .leftControl: return 59
+        case .rightOption: return 61
+        case .leftOption: return 58
+        case .rightCommand: return 54
+        case .leftCommand: return 55
+        }
+    }
+    /// Device flags distinguish the two sides even when the aggregate flag remains set.
+    var deviceMask: UInt64 {
+        switch self {
+        case .rightControl: return 0x2000
+        case .leftControl: return 0x1
+        case .rightOption: return 0x40
+        case .leftOption: return 0x20
+        case .rightCommand: return 0x10
+        case .leftCommand: return 0x8
+        }
+    }
+    static func restored(from value: String?) -> DictationKey {
+        value.flatMap(Self.init(rawValue:)) ?? .rightCommand
+    }
+}
+
 struct HoldShortcut {
     enum Action: Equatable { case begin, end, cancel }
-    static let rightControlKeyCode: Int64 = 62
-    static let rightControlDeviceMask: UInt64 = 0x2000
+    private(set) var key: DictationKey = .rightCommand
     private(set) var isHeld = false
 
+    init(key: DictationKey = .rightCommand) { self.key = key }
+
     mutating func flagsChanged(keyCode: Int64, flags: UInt64) -> Action? {
-        guard keyCode == Self.rightControlKeyCode else { return nil }
-        let down = flags & Self.rightControlDeviceMask != 0
+        guard keyCode == key.keyCode else { return nil }
+        let down = flags & key.deviceMask != 0
         guard down != isHeld else { return nil }
         isHeld = down
         return down ? .begin : .end
     }
+    mutating func select(_ newKey: DictationKey) -> Action? {
+        guard key != newKey else { return nil }
+        let action = reset()
+        key = newKey
+        return action
+    }
+    mutating func keyDown() -> Action? { reset() }
     mutating func reset() -> Action? {
         guard isHeld else { return nil }
         isHeld = false

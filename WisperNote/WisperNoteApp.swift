@@ -50,7 +50,7 @@ private struct MenuContent: View {
     @Environment(\.openWindow) private var openWindow
     var body: some View {
         Text(model.status)
-        Text("Hold Right Control ⌃ to dictate")
+        Text("Hold \(model.dictationKey.label) to dictate")
         Divider()
         Picker("Output", selection: $model.mode) {
             ForEach(OutputMode.allCases) { Text($0.label).tag($0) }

@@ -4,7 +4,7 @@ Native macOS dictation for **Apple Silicon (M series), macOS 14 or later**. A po
 
 The Dock and menu bar use matching waveform artwork. The app bundles a full macOS icon set for Dock, Finder, and Applications, plus a menu bar template image for light and dark appearances. Regenerate both from the same drawing with `swift -module-cache-path .build/icon-module-cache scripts/generate_icons.swift`.
 
-**Hold Right Control → speak → release → text is pasted into the focused text box.**
+**Hold your chosen modifier key → speak → release → text is pasted into the focused text box.** Right Command is the default; Settings offers left or right Command, Option, and Control.
 
 OpenThai 2.1 ASR Offline recognizes Thai, English, and mixed speech. Choose **Original** to keep the spoken language, **English** for English output, or **Thai** for Thai output. ChindaMT 0.8B handles translation locally when needed. The mode is captured when recording begins. No server, account, API key, or runtime model download.
 
@@ -45,12 +45,12 @@ Certificate-based signing fixes the identity instability that caused repeated pr
 
 1. Open wisper-note → Settings. Allow **Microphone** and **Accessibility**. Enable the app in System Settings → Privacy & Security when prompted. If macOS also requests Input Monitoring, enable it and relaunch.
 2. Open a text box in Notes, Safari, Mail, or another app. Keep the cursor there.
-3. Hold **Right Control**, speak, and release. A small floating indicator shows recording and processing without activating wisper-note.
-4. Select the output language from the menu bar or the Dictate page. **Original** is the default.
+3. Hold **Right Command**, speak, and release. A small floating indicator shows recording and processing without activating wisper-note.
+4. Select the output language from the menu bar or the Dictate page. **Original** is the default. Choose any of the six **Hold-to-talk key** options in Settings; the selection is remembered across restarts.
 
-Left Control keeps its regular function. Right Control is reserved while wisper-note is running. Press Escape while holding Right Control to cancel. The microphone stops as soon as recording ends. Recordings are limited to five minutes and divided at quiet boundaries into chunks of at most 28 seconds.
+Only the selected side and modifier triggers dictation. Other modifiers keep their usual function. Press Escape while holding the dictation key to cancel. Pressing another key also cancels dictation and lets that normal keyboard shortcut pass through. The microphone stops as soon as recording ends. Recordings are limited to five minutes and divided at quiet boundaries into chunks of at most 28 seconds.
 
-Closing the main window keeps the app running in the menu bar. Quit from that menu to release the shortcut. Opening at login is optional in Settings. The on-screen **Record a note** button records into the app's editor; global dictation uses Right Control.
+Closing the main window keeps the app running in the menu bar. Quit from that menu to release the shortcut. Opening at login is optional in Settings. The on-screen **Record a note** button records into the app's editor; global dictation uses your selected modifier key.
 
 ## Text and history
 
@@ -75,7 +75,7 @@ python3 -m unittest discover -s Tests/Python -v
 bash scripts/build.sh
 ```
 
-Core tests cover Right Control versus Left Control, interruption recovery, complete audio chunk coverage, silence handling, translation routing, bulk copy order, and history corruption. Native smoke tests load the actual Metal-enabled frameworks, transcribe Thai and English WAV fixtures, translate in both directions, and test cancellation. See [the Mac checklist](docs/MAC-TESTING.md) for manual permission, microphone, and cross-app checks.
+Core tests cover all six modifier choices, side detection, normal shortcut cancellation, key changes, interruption recovery, complete audio chunk coverage, silence handling, translation routing, bulk copy order, and history corruption. Native smoke tests load the actual Metal-enabled frameworks, transcribe Thai and English WAV fixtures, translate in both directions, and test cancellation. See [the Mac checklist](docs/MAC-TESTING.md) for manual permission, microphone, and cross-app checks.
 
 `Core/` contains portable logic; `WisperNote/` contains the native app; `Native/` isolates the two inference engines in separate frameworks so their GGML symbols cannot collide. OpenThai uses whisper.cpp with its own pinned checkpoint, Thai transcription preserving English words, greedy decoding, and a 16-token repetition guard. ChindaMT uses llama.cpp with greedy decoding. Both frameworks embed their Metal libraries so runtime compilation does not need the source checkout. Model contexts are released between transcription and translation to bound peak memory. Real latency depends on the chip, recording length, and available memory.
 

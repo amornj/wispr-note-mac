@@ -2,7 +2,7 @@ import AppKit
 import ApplicationServices
 
 @MainActor
-final class RightControlMonitor {
+final class HoldKeyMonitor {
     private var tap: CFMachPort?
     private var source: CFRunLoopSource?
     private var shortcut = HoldShortcut()
@@ -16,7 +16,7 @@ final class RightControlMonitor {
         let callback: CGEventTapCallBack = { _, type, event, context in
             guard let context else { return Unmanaged.passUnretained(event) }
             return MainActor.assumeIsolated {
-                let monitor = Unmanaged<RightControlMonitor>.fromOpaque(context).takeUnretainedValue()
+                let monitor = Unmanaged<HoldKeyMonitor>.fromOpaque(context).takeUnretainedValue()
                 return monitor.receive(type: type, event: event)
             }
         }
@@ -38,18 +38,22 @@ final class RightControlMonitor {
             return Unmanaged.passUnretained(event)
         }
         let key = event.getIntegerValueField(.keyboardEventKeycode)
-        if type == .flagsChanged, key == HoldShortcut.rightControlKeyCode {
+        if type == .flagsChanged, key == shortcut.key.keyCode {
             if let action = shortcut.flagsChanged(keyCode: key, flags: event.flags.rawValue) {
                 // Audio device startup can block briefly; keep the event tap callback fast.
                 DispatchQueue.main.async { [weak self] in self?.onAction?(action) }
             }
-            return nil // Reserve Right Control; prevent its modifier transitions reaching the editor.
+            return nil // Reserve the chosen modifier's transitions for hold-to-talk.
         }
-        if type == .keyDown, shortcut.isHeld, key == 53 {
-            reset()
-            return nil
+        if type == .keyDown, let action = shortcut.keyDown() {
+            // Keep Command-C, Option-arrow, and other normal keyboard shortcuts usable.
+            DispatchQueue.main.async { [weak self] in self?.onAction?(action) }
+            if key == 53 { return nil } // Escape cancels without reaching the editor.
         }
         return Unmanaged.passUnretained(event)
+    }
+    func select(_ key: DictationKey) {
+        if let action = shortcut.select(key) { onAction?(action) }
     }
     func reset() {
         if let action = shortcut.reset() { onAction?(action) }

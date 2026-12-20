@@ -47,7 +47,7 @@ private struct HUDView: View {
             } else { ProgressView().controlSize(.small).frame(width: 52) }
             VStack(alignment: .leading, spacing: 4) {
                 Text(model.phase == .recording ? "Listening · \(Int(model.duration))s" : model.status).font(.system(size: 13, weight: .semibold))
-                Text(model.phase == .recording ? "Release ⌃ to insert · Esc to cancel" : "\(model.mode.shortLabel) · Offline")
+                Text(model.phase == .recording ? "Release \(model.dictationKey.symbol) to insert · Esc to cancel" : "\(model.mode.shortLabel) · Offline")
                     .font(.system(size: 10)).foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)

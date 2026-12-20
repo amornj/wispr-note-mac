@@ -3,7 +3,7 @@ import XCTest
 
 final class CoreTests: XCTestCase {
     func testRightControlDistinguishesSidesAndDeduplicates() {
-        var shortcut = HoldShortcut()
+        var shortcut = HoldShortcut(key: .rightControl)
         // Both Option keys remain available for normal typing.
         XCTAssertNil(shortcut.flagsChanged(keyCode: 58, flags: 0x80020))
         XCTAssertNil(shortcut.flagsChanged(keyCode: 61, flags: 0x80040))
@@ -16,12 +16,63 @@ final class CoreTests: XCTestCase {
         XCTAssertNil(shortcut.flagsChanged(keyCode: 62, flags: 0x40001))
     }
     func testInterruptedShortcutCancelsAndCanRestart() {
-        var shortcut = HoldShortcut()
+        var shortcut = HoldShortcut(key: .rightControl)
         XCTAssertEqual(shortcut.flagsChanged(keyCode: 62, flags: 0x42000), .begin)
         XCTAssertEqual(shortcut.reset(), .cancel)
         XCTAssertNil(shortcut.reset())
         XCTAssertNil(shortcut.flagsChanged(keyCode: 62, flags: 0))
         XCTAssertEqual(shortcut.flagsChanged(keyCode: 62, flags: 0x42000), .begin)
+    }
+    func testAllSixModifierKeysTrackTheChosenSideIndependently() {
+        let cases: [(DictationKey, Int64, UInt64, Int64, UInt64, UInt64)] = [
+            (.rightControl, 62, 0x2000, 59, 0x1, 0x40000),
+            (.leftControl, 59, 0x1, 62, 0x2000, 0x40000),
+            (.rightOption, 61, 0x40, 58, 0x20, 0x80000),
+            (.leftOption, 58, 0x20, 61, 0x40, 0x80000),
+            (.rightCommand, 54, 0x10, 55, 0x8, 0x100000),
+            (.leftCommand, 55, 0x8, 54, 0x10, 0x100000)
+        ]
+        for (key, code, own, otherCode, other, aggregate) in cases {
+            XCTAssertEqual(key.keyCode, code)
+            XCTAssertEqual(key.deviceMask, own)
+            var shortcut = HoldShortcut(key: key)
+            XCTAssertNil(shortcut.flagsChanged(keyCode: otherCode, flags: aggregate | other), key.name)
+            XCTAssertNil(shortcut.flagsChanged(keyCode: code, flags: aggregate | other), key.name)
+            XCTAssertEqual(shortcut.flagsChanged(keyCode: code, flags: aggregate | own | other), .begin, key.name)
+            XCTAssertNil(shortcut.flagsChanged(keyCode: code, flags: aggregate | own | other), key.name)
+            XCTAssertNil(shortcut.flagsChanged(keyCode: otherCode, flags: aggregate | own), key.name)
+            XCTAssertTrue(shortcut.isHeld)
+            XCTAssertEqual(shortcut.flagsChanged(keyCode: code, flags: aggregate | other), .end, key.name)
+            XCTAssertFalse(shortcut.isHeld)
+        }
+    }
+    func testNormalKeyChordCancelsEachDictationWithoutFinishingOnRelease() {
+        for key in DictationKey.allCases {
+            var shortcut = HoldShortcut(key: key)
+            XCTAssertEqual(shortcut.flagsChanged(keyCode: key.keyCode, flags: key.deviceMask), .begin)
+            XCTAssertEqual(shortcut.keyDown(), .cancel)
+            XCTAssertNil(shortcut.flagsChanged(keyCode: key.keyCode, flags: 0))
+            XCTAssertNil(shortcut.keyDown())
+            XCTAssertEqual(shortcut.flagsChanged(keyCode: key.keyCode, flags: key.deviceMask), .begin)
+        }
+    }
+    func testSwitchingTheChosenKeyCancelsAndIgnoresTheOldRelease() {
+        var shortcut = HoldShortcut(key: .rightControl)
+        XCTAssertEqual(shortcut.flagsChanged(keyCode: 62, flags: 0x2000), .begin)
+        XCTAssertEqual(shortcut.select(.leftCommand), .cancel)
+        XCTAssertNil(shortcut.flagsChanged(keyCode: 62, flags: 0))
+        XCTAssertEqual(shortcut.flagsChanged(keyCode: 55, flags: 0x8), .begin)
+        XCTAssertNil(shortcut.select(.leftCommand))
+        XCTAssertTrue(shortcut.isHeld)
+        XCTAssertEqual(shortcut.flagsChanged(keyCode: 55, flags: 0), .end)
+    }
+    func testStoredKeyRestoresAndInvalidValuesKeepTheExistingDefault() {
+        for key in DictationKey.allCases {
+            XCTAssertEqual(DictationKey.restored(from: key.rawValue), key)
+        }
+        XCTAssertEqual(DictationKey.restored(from: nil), .rightCommand)
+        XCTAssertEqual(DictationKey.restored(from: "unknown"), .rightCommand)
+        XCTAssertEqual(HoldShortcut().key, .rightCommand)
     }
     func testQuietBoundaryChunksCoverEverySampleOnce() {
         var samples = [Float](repeating: 0.1, count: 65 * 16_000 + 379)

@@ -13,7 +13,8 @@ final class AppModel: ObservableObject {
     }
     @Published private(set) var notes: [Note] = []
     @Published var text = ""
-    @Published var message = "Hold Right Control to speak."
+    @Published private(set) var dictationKey: DictationKey
+    @Published var message = ""
     @Published var level: Float = 0
     @Published var duration: TimeInterval = 0
     @Published var microphoneAllowed = false
@@ -21,7 +22,7 @@ final class AppModel: ObservableObject {
     @Published var shortcutReady = false
     @Published var launchAtLogin = SMAppService.mainApp.status == .enabled
     let modelsAvailable = OfflinePipeline.modelsAvailable
-    let hotkey = RightControlMonitor()
+    let hotkey = HoldKeyMonitor()
     private let audio = AudioCapture()
     private var repository: NoteRepository?
     private var draft: Note?
@@ -44,7 +45,10 @@ final class AppModel: ObservableObject {
     }
 
     init() {
+        dictationKey = .restored(from: UserDefaults.standard.string(forKey: "dictationKey"))
         mode = OutputMode(rawValue: UserDefaults.standard.string(forKey: "outputMode") ?? "") ?? .original
+        hotkey.select(dictationKey)
+        message = "Hold \(dictationKey.name) to speak."
         do {
             let directory = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
                                                         appropriateFor: nil, create: true).appendingPathComponent("com.amornj.wisper-note")
@@ -59,7 +63,10 @@ final class AppModel: ObservableObject {
             case .cancel: self?.cancel()
             }
         }
-        hotkey.onUnavailable = { [weak self] in self?.message = "The shortcut was interrupted. Release Right Control and try again." }
+        hotkey.onUnavailable = { [weak self] in
+            guard let self else { return }
+            self.message = "The shortcut was interrupted. Release \(self.dictationKey.name) and try again."
+        }
         audio.onMeter = { [weak self] level, duration in
             guard self?.phase == .recording else { return }
             self?.level = level; self?.duration = duration
@@ -85,7 +92,8 @@ final class AppModel: ObservableObject {
                            object: nil, queue: .main) { [weak self] _ in
             Task { @MainActor in
                 guard self?.phase == .recording else { return }
-                self?.cancel(); self?.message = "The microphone changed. Hold Right Control to start again."
+                guard let self else { return }
+                self.cancel(); self.message = "The microphone changed. Hold \(self.dictationKey.name) to start again."
             }
         })
     }
@@ -101,6 +109,13 @@ final class AppModel: ObservableObject {
             refreshPermissions()
             if !microphoneAllowed { openPrivacy("Microphone") }
         }
+    }
+    func selectDictationKey(_ key: DictationKey) {
+        guard !busy, key != dictationKey else { return }
+        hotkey.select(key)
+        dictationKey = key
+        UserDefaults.standard.set(key.rawValue, forKey: "dictationKey")
+        message = "Hold \(key.name) to speak."
     }
     func requestAccessibility() {
         let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
@@ -131,7 +146,7 @@ final class AppModel: ObservableObject {
         do {
             try audio.begin()
             phase = .recording
-            message = "Release Right Control to insert · Esc to cancel"
+            message = "Release \(dictationKey.name) to insert · Esc to cancel"
         } catch { message = error.localizedDescription; target = nil }
     }
     func finish() {
@@ -139,7 +154,7 @@ final class AppModel: ObservableObject {
         let samples = audio.finish()
         duration = Double(samples.count) / 16_000
         guard samples.count >= 3200, AudioChunker.hasSpeechEnergy(samples[...]) else {
-            phase = .idle; level = 0; target = nil; message = "No speech captured. Hold Right Control while you speak."; return
+            phase = .idle; level = 0; target = nil; message = "No speech captured. Hold \(dictationKey.name) while you speak."; return
         }
         let capturedTarget = target
         let capturedDestination = destination
